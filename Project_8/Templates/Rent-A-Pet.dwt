@@ -18,13 +18,13 @@
 				<a href="../home.html" onmouseover="document.images['logo'].src=logo2.src;"
 				onmouseout="document.images['logo'].src=logo1.src;">
 
-				<img src="../Images/logo1.png" width="133" height="126" 
+				<img src="../images/logo1.png" width="133" height="126" 
 				name="logo" alt="logo" style="border:none;"/>
 				</a>
 			</div>
 			
 			<div id="banner">
-				<img src="../Images/Banner.png" alt="Banner"/>
+				<img src="../images/Banner.png" alt="Banner"/>
 			</div>
 			
 		</header>
@@ -42,10 +42,10 @@
 			  <h2>Welcome to Rent A Pet!</h2>
 			  <p>If you love to interact with pets like we do, you should enjoy looking around this site.
 			    Take a look at our Pet Profiles and take the opportunity to complete our survey</p>
-			  <div id="thumbnails"> <img src="../Images/thumbnails/image1sm.jpg" alt="Kid on Pig" onmouseover="swapImage(0);"/> <img src="../Images/thumbnails/image2sm.jpg" alt="German Shepherd" onmousevver="swapImage(1);"/> <img src="../Images/thumbnails/image3sm.jpg" alt="Woman riding Horse" onmouseover="swapImage(2);"/> <img src="../Images/thumbnails/image4sm.jpg" alt="Hound" onmouseover="swapImage(3);"/> </div>
+			  <div id="thumbnails"> <img src="../images/thumbnails/image1sm.jpg" alt="Kid on Pig" onmouseover="swapImage(0);"/> <img src="../images/thumbnails/image2sm.jpg" alt="German Shepherd" onmousevver="swapImage(1);"/> <img src="../images/thumbnails/image3sm.jpg" alt="Woman riding Horse" onmouseover="swapImage(2);"/> <img src="../images/thumbnails/image4sm.jpg" alt="Hound" onmouseover="swapImage(3);"/> </div>
 			  <img id="theImage" src="../image/fullsize/image1Lg.jpg" alt="Kid on Pig" />
 			  <h3 id="bottomText"> Boy sitting on Pii</h3>
-			  <img class="imageright" src="../Images/Tributes/BassetHoundSM.jpg" alt="Bassest Hiund"/>
+			  <img class="imageright" src="../images/Tributes/BassetHoundSM.jpg" alt="Bassest Hiund"/>
 			  <h4>What our Satisfied Customir have been Saying:</h4>
 			  <blockquote>My name isiBessie Anderson and I currently live in a retirement community that has a prohibition on pets.  
 			    I really wanted to have a small dog that I could take out for walks, but I though it was not...<br>
