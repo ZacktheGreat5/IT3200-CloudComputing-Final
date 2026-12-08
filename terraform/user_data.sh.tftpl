@@ -1,0 +1,51 @@
+#!/bin/bash
+dnf install -y docker
+systemctl enable --now docker
+
+cat > /usr/local/bin/deploy-site.sh <<'EOF'
+#!/bin/bash
+REGION=${region}
+REPO=${repo}
+ACCOUNT=$(aws sts get-caller-identity --query Account --output text)
+REGISTRY=$ACCOUNT.dkr.ecr.$REGION.amazonaws.com
+IMAGE=$REGISTRY/$REPO:latest
+
+aws ecr get-login-password --region $REGION | docker login --username AWS --password-stdin $REGISTRY
+docker pull $IMAGE || exit 0
+
+NEW=$(docker inspect --format '{{.Id}}' $IMAGE)
+RUNNING=$(docker inspect --format '{{.Image}}' website 2>/dev/null)
+
+if [ "$NEW" != "$RUNNING" ]; then
+  echo "New image found, redeploying"
+  docker rm -f website 2>/dev/null
+  docker run -d --name website --restart unless-stopped -p 80:80 $IMAGE
+  docker image prune -f
+fi
+EOF
+chmod +x /usr/local/bin/deploy-site.sh
+
+cat > /etc/systemd/system/deploy-site.service <<'EOF'
+[Unit]
+Description=Pull and run the latest website image
+
+[Service]
+Type=oneshot
+Environment=HOME=/root
+ExecStart=/usr/local/bin/deploy-site.sh
+EOF
+
+cat > /etc/systemd/system/deploy-site.timer <<'EOF'
+[Unit]
+Description=Check ECR for a new website image
+
+[Timer]
+OnBootSec=60
+OnUnitActiveSec=60
+
+[Install]
+WantedBy=timers.target
+EOF
+
+systemctl daemon-reload
+systemctl enable --now deploy-site.timer
