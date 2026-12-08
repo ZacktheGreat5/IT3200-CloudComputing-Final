@@ -15,8 +15,8 @@
 	
 		<header>
 			<div id="logo">
-				<a href="../home.html" onMouseOver="document.images['logo'].src=logo2.src;"
-				onMouseOut="document.images['logo'].src=logo1.src;">
+				<a href="../home.html" onmouseover="document.images['logo'].src=logo2.src;"
+				onmouseout="document.images['logo'].src=logo1.src;">
 
 				<img src="../Images/logo1.png" width="133" height="126" 
 				name="logo" alt="logo" style="border:none;"/>
