@@ -76,10 +76,10 @@ flowchart LR
 ```bash
 cd terraform
 terraform init
-terraform plan  -var="github_repo=<owner>@<owner-id>/<repo>@<repo-id>"
-terraform apply -var="github_repo=<owner>@<owner-id>/<repo>@<repo-id>"
+terraform plan  -var="github_repo=ZacktheGreat5@229410842/IT3200-CloudComputing-Final@<repo-id>"
+terraform apply -var="github_repo=ZacktheGreat5@229410842/IT3200-CloudComputing-Final@<repo-id>"
 ```
-The `github_repo` value uses GitHub's numeric-ID format, because that's what appears in the OIDC token's `sub` claim for this account. Look up the repo ID at `https://api.github.com/repos/<owner>/<repo>`.
+The `github_repo` value uses GitHub's numeric-ID format, because that's what appears in the OIDC token's `sub` claim for this account. Look up the repo ID at `https://api.github.com/repos/ZacktheGreat5/IT3200-CloudComputing-Final`.
 
 Terraform outputs the website URL, ECR repository URL, instance ID and the GitHub Actions role ARN.
 
@@ -101,7 +101,7 @@ The pipeline builds and pushes the image. Within about a minute, the EC2 instanc
 ### 4. Tear down
 ```bash
 cd terraform
-terraform destroy -var="github_repo=<owner>@<owner-id>/<repo>@<repo-id>"
+terraform destroy -var="github_repo=ZacktheGreat5@229410842/IT3200-CloudComputing-Final@<repo-id>"
 ```
 
 ## Identity management and permissions
